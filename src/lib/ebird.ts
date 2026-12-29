@@ -5,6 +5,9 @@ const NAME_OVERRIDES: Record<string, string> = {
   "Larus occidentalis x glaucescens": "Larus glaucescens × occidentalis",
 };
 
+/** eBird categories for taxa not identified to species, e.g. "Larus sp." */
+const NON_SPECIES_CATEGORIES = new Set(["slash", "spuh"]);
+
 export type EbirdComparisonStatus =
   "missing-in-inat" | "needs-id" | "missing-in-ebird";
 
@@ -22,7 +25,10 @@ function normalizeEbirdName(name: string): string {
   return NAME_OVERRIDES[stripped] ?? stripped;
 }
 
-/** Parses an eBird life list CSV export into scientific → common names. */
+/**
+ * Parses an eBird life list CSV export into scientific → common names, skipping
+ * taxa not identified to species.
+ */
 export function parseEbirdLifeList(csv: string): Map<string, string> {
   const rows = parse<Record<string, string>>(csv, {
     columns: true,
@@ -35,6 +41,7 @@ export function parseEbirdLifeList(csv: string): Map<string, string> {
     if (!scientificName) {
       throw new Error("CSV is missing a 'Scientific Name' column");
     }
+    if (NON_SPECIES_CATEGORIES.has(row.Category)) continue;
     taxons.set(normalizeEbirdName(scientificName), row["Common Name"] ?? "");
   }
   return taxons;
