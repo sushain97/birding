@@ -95,7 +95,6 @@ export function BarChart({
   series: ChartSeries[];
   mode: "group" | "stack";
   xLabel?: string;
-  height?: number;
   yAxisWidth?: number;
   totalsKey?: string;
   onBarClick?: (click: ChartClick) => void;
@@ -177,8 +176,6 @@ export function BarChart({
 
         {series.length > 1 && (
           <Legend
-            verticalAlign="bottom"
-            align="center"
             wrapperStyle={{ paddingTop: 12 }}
             content={() => (
               <div

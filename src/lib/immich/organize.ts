@@ -45,7 +45,7 @@ async function mapLimit<T, R>(
   items: T[],
   fn: (item: T) => Promise<R>,
 ): Promise<R[]> {
-  const results: R[] = new Array<R>(items.length);
+  const results = new Array<R>(items.length);
   let next = 0;
 
   await Promise.all(

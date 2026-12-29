@@ -5,7 +5,6 @@ export interface BarChartFigure {
   series: ChartSeries[];
   mode: "group" | "stack";
   xLabel?: string;
-  height?: number;
   yAxisWidth?: number;
   totalsKey?: string;
 }

@@ -14,7 +14,7 @@ import {
   Title,
 } from "@mantine/core";
 import type { OrganizeAlbumsResponse } from "@/app/api/admin/organize/route";
-import type { OrganizeEntry, OrganizeStatus } from "@/lib/immich/organize";
+import type { OrganizeStatus } from "@/lib/immich/organize";
 
 const STATUS_COLORS: Record<OrganizeStatus, string> = {
   added: "green",
@@ -133,7 +133,7 @@ function Report({
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>
-            {sorted.map((entry: OrganizeEntry) => (
+            {sorted.map((entry) => (
               <Table.Tr key={`${entry.status}-${entry.assetId}`}>
                 <Table.Td>{entry.date}</Table.Td>
                 <Table.Td>
