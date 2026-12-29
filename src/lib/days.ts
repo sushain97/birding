@@ -27,6 +27,7 @@ export const LABELED_DATES: Record<string, string> = {
   "2026-09-12": "🇺🇸 Marin + Albany",
   "2026-10-16": "🇺🇸 San Diego",
   "2026-10-17": "🇺🇸 Oceanside",
+  "2026-12-26": "🇲🇽 Reserva Toh",
 };
 
 export function formatDate(date: string): string {
