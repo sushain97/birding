@@ -2,6 +2,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import prettierConfig from "eslint-config-prettier";
+import importX from "eslint-plugin-import-x";
 import prettierPlugin from "eslint-plugin-prettier";
 import tseslint from "typescript-eslint";
 
@@ -17,10 +18,14 @@ const eslintConfig = defineConfig([
         tsconfigRootDir: import.meta.dirname,
       },
     },
-    plugins: { prettier: prettierPlugin },
+    plugins: { "import-x": importX, prettier: prettierPlugin },
     rules: {
       "prettier/prettier": "error",
-      "import/order": "error",
+      "import-x/order": "error",
+      // eslint-config-next enables this via eslint-plugin-import, which doesn't
+      // support ESLint 10.
+      "import/no-anonymous-default-export": "off",
+      "import-x/no-anonymous-default-export": "warn",
       "@typescript-eslint/restrict-template-expressions": [
         "error",
         { allowNumber: true, allowBoolean: true },
